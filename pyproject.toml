@@ -1,0 +1,18 @@
+[project]
+name = "reliable-data-agent-lab"
+version = "0.1.0"
+description = "ICS Beyond the Prompt seminar lab"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "streamlit==1.50.0",
+    "openai==2.3.0",
+    "psycopg[binary]==3.2.10",
+    "sqlglot==27.28.1",
+    "pydantic==2.11.9",
+    "PyYAML==6.0.2",
+]
+[dependency-groups]
+dev = ["pytest==8.4.2"]
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

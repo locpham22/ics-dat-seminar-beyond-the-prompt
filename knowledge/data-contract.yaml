@@ -1,0 +1,12 @@
+timezone: Asia/Ho_Chi_Minh
+currency: synthetic_units
+tables:
+  demo.orders:
+    grain: one version per order
+    primary_key: [order_id, version]
+    columns: {order_id: text, version: integer, amount: numeric(12,2), status: text, business_at: timestamptz}
+  demo.refunds:
+    grain: one record per refund
+    primary_key: [refund_id]
+    relationship: refunds.order_id references logical orders.order_id
+    columns: {refund_id: text, order_id: text, amount: numeric(12,2), status: text, business_at: timestamptz}

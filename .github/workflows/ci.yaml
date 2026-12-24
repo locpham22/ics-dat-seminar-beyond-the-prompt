@@ -1,0 +1,29 @@
+name: Demo verification
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main, "feat/**"]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Configure demo environment
+        run: cp .env.example .env
+      - name: Validate Compose
+        run: docker compose config --quiet
+      - name: Build and start
+        run: docker compose up -d --build --wait
+      - name: Verify unit and PostgreSQL integration tests
+        run: |
+          docker compose exec -T -u root app pip install --no-cache-dir pytest==8.4.2
+          docker compose exec -T -e TEST_DATABASE=1 app python -m pytest -q
+      - name: Streamlit health
+        run: curl --fail --retry 5 --retry-delay 2 http://localhost:8501/_stcore/health
+      - name: Cleanup
+        if: always()
+        run: docker compose down -v
